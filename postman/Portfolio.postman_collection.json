@@ -1,0 +1,486 @@
+{
+  "info": {
+    "name": "Portfolio API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create profile",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/profiles",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Miras\",\n  \"email\": \"miras@example.com\",\n  \"title\": \"Student\",\n  \"biography\": \"Learning Express at AITU.\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "const payload = pm.response.json();",
+              "pm.test(\"JSON response\", () => { pm.response.to.be.json; pm.expect(payload.id > 0 && payload.name === \"Miras\").to.equal(true); });",
+              "pm.collectionVariables.set(\"profileId\",payload.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List profiles",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/profiles"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const payload = pm.response.json();",
+              "pm.test(\"JSON response\", () => { pm.response.to.be.json; pm.expect(payload.some(p => p.id == pm.collectionVariables.get(\"profileId\"))).to.equal(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read profile",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/profiles/{{profileId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const payload = pm.response.json();",
+              "pm.test(\"JSON response\", () => { pm.response.to.be.json; pm.expect(payload.email === \"miras@example.com\").to.equal(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Update profile",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/profiles/{{profileId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Miras\",\n  \"email\": \"miras@example.com\",\n  \"title\": \"Developer\",\n  \"biography\": \"Learning Express at AITU.\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const payload = pm.response.json();",
+              "pm.test(\"JSON response\", () => { pm.response.to.be.json; pm.expect(payload.title === \"Developer\").to.equal(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create skill",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/profiles/{{profileId}}/skills",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"JavaScript\",\n  \"level\": \"Beginner\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "const payload = pm.response.json();",
+              "pm.test(\"JSON response\", () => { pm.response.to.be.json; pm.expect(payload.id > 0 && payload.name === \"JavaScript\").to.equal(true); });",
+              "pm.collectionVariables.set(\"skillId\",payload.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List skills",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/profiles/{{profileId}}/skills"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const payload = pm.response.json();",
+              "pm.test(\"JSON response\", () => { pm.response.to.be.json; pm.expect(payload.length === 1).to.equal(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read skill",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/profiles/{{profileId}}/skills/{{skillId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const payload = pm.response.json();",
+              "pm.test(\"JSON response\", () => { pm.response.to.be.json; pm.expect(payload.level === \"Beginner\").to.equal(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Update skill",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/profiles/{{profileId}}/skills/{{skillId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"JavaScript\",\n  \"level\": \"Intermediate\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const payload = pm.response.json();",
+              "pm.test(\"JSON response\", () => { pm.response.to.be.json; pm.expect(payload.level === \"Intermediate\").to.equal(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Missing name",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/profiles",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"\",\n  \"email\": \"miras@example.com\",\n  \"title\": \"Student\",\n  \"biography\": \"Learning Express at AITU.\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+              "const payload = pm.response.json();",
+              "pm.test(\"JSON response\", () => { pm.response.to.be.json; pm.expect(typeof payload.error === \"string\").to.equal(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Invalid email",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/profiles/{{profileId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Miras\",\n  \"email\": \"invalid\",\n  \"title\": \"Student\",\n  \"biography\": \"Learning Express at AITU.\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+              "const payload = pm.response.json();",
+              "pm.test(\"JSON response\", () => { pm.response.to.be.json; pm.expect(typeof payload.error === \"string\").to.equal(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Missing level",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/profiles/{{profileId}}/skills",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"CSS\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+              "const payload = pm.response.json();",
+              "pm.test(\"JSON response\", () => { pm.response.to.be.json; pm.expect(typeof payload.error === \"string\").to.equal(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Invalid level",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/profiles/{{profileId}}/skills/{{skillId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"JavaScript\",\n  \"level\": 2\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+              "const payload = pm.response.json();",
+              "pm.test(\"JSON response\", () => { pm.response.to.be.json; pm.expect(typeof payload.error === \"string\").to.equal(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Malformed JSON",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/profiles",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+              "const payload = pm.response.json();",
+              "pm.test(\"JSON response\", () => { pm.response.to.be.json; pm.expect(typeof payload.error === \"string\").to.equal(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Invalid ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/profiles/abc"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+              "const payload = pm.response.json();",
+              "pm.test(\"JSON response\", () => { pm.response.to.be.json; pm.expect(typeof payload.error === \"string\").to.equal(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Unknown route",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/unknown"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+              "const payload = pm.response.json();",
+              "pm.test(\"JSON response\", () => { pm.response.to.be.json; pm.expect(typeof payload.error === \"string\").to.equal(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delete skill",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/profiles/{{profileId}}/skills/{{skillId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const payload = pm.response.json();",
+              "pm.test(\"JSON response\", () => { pm.response.to.be.json; pm.expect(payload.message === \"Skill deleted\").to.equal(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Deleted skill",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/profiles/{{profileId}}/skills/{{skillId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+              "const payload = pm.response.json();",
+              "pm.test(\"JSON response\", () => { pm.response.to.be.json; pm.expect(typeof payload.error === \"string\").to.equal(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delete profile",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/profiles/{{profileId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const payload = pm.response.json();",
+              "pm.test(\"JSON response\", () => { pm.response.to.be.json; pm.expect(payload.message === \"Profile deleted\").to.equal(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Deleted profile",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/profiles/{{profileId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+              "const payload = pm.response.json();",
+              "pm.test(\"JSON response\", () => { pm.response.to.be.json; pm.expect(typeof payload.error === \"string\").to.equal(true); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
